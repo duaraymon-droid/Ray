@@ -1,675 +1,1237 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8705457165261757"
-     crossorigin="anonymous"></script>
-<!-- Raymond -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-8705457165261757"
-     data-ad-slot="2940704049"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>King's Bite Fast Food | Kumasi</title>
-    <meta name="google-site-verification" content="esUhMTNsm92WojPLVEXKM6HHhtZRhouZGV1bJmeEt84" />
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mega Height Enterprise | Home of Quality Print & Stationery – Kumasi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#fff8f1',
-                            100: '#feeed5',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                            700: '#b45309',
-                            800: '#92400e',
-                            danger: '#dc2626',
-                            dark: '#1c1917'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif']
-                    }
-                }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+              900: '#172554',
+            },
+            accent: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
             }
+          }
         }
-    </script>
+      }
+    };
+  </script>
 </head>
-<body <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8705457165261757"
-     crossorigin="anonymous"></script>
-<!-- Raymond -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-8705457165261757"
-     data-ad-slot="2940704049"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-600 selection:text-white">
 
-    <!-- TOP ANNOUNCEMENT BAR -->
-    <div class="bg-amber-600 text-white text-xs md:text-sm py-2 px-4 text-center font-medium flex items-center justify-center gap-2 shadow-inner">
-        <span class="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-        <span>Open Today until 10:30 PM • Fast Delivery across Kumasi!</span>
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Info Bar -->
+  <div class="bg-brand-900 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-brand-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-location-dot text-accent-400"></i>
+          <span>Atimatim Junction Bus Stop, Kumasi, Ghana</span>
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300">
+          <i class="fa-regular fa-clock text-accent-400"></i>
+          <span>Mon–Fri: 7:00 AM – 6:00 PM | Sat: 9:00 AM – 5:30 PM</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-3 ml-auto sm:ml-0">
+        <span id="live-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Open Today</span>
+        </span>
+        <a href="tel:0246198904" class="font-semibold text-white hover:text-accent-400 transition">
+          <i class="fa-solid fa-phone mr-1 text-accent-400"></i>024 619 8904
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-brand-700 to-brand-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+            <i class="fa-solid fa-print text-lg sm:text-xl text-accent-400"></i>
+          </div>
+          <div>
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight text-brand-900 leading-none">
+              MEGA HEIGHT
+            </span>
+            <span class="block text-[11px] sm:text-xs font-semibold tracking-wider text-brand-600 uppercase mt-0.5">
+              Enterprise • Kumasi
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+          <a href="#home" class="hover:text-brand-700 transition">Home</a>
+          <a href="#about" class="hover:text-brand-700 transition">About Us</a>
+          <a href="#services" class="hover:text-brand-700 transition">Services & Stationery</a>
+          <a href="#gallery" class="hover:text-brand-700 transition">Shop Gallery</a>
+          <a href="#hours-location" class="hover:text-brand-700 transition">Hours & Location</a>
+          <a href="#creator" class="hover:text-brand-700 transition">Creator</a>
+        </nav>
+
+        <!-- Action CTA & Mobile Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="tel:0246198904" class="hidden sm:inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>Call Shop</span>
+          </a>
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- MAIN NAVBAR -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Brand Logo & Meta -->
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-amber-500/30">
-                        <i class="fa-solid font-black text-2xl fa-burger"></i>
-                    </div>
-                    <div>
-                        <a href="#" class="text-xl sm:text-2xl font-black text-gray-900 tracking-tight block">
-                            KING'S BITE <span class="text-amber-500 font-extrabold text-xs uppercase tracking-widest block -mt-1">Fast Food</span>
-                        </a>
-                        <div class="flex items-center gap-1.5 text-xs text-gray-500">
-                            <span class="flex items-center text-amber-500 font-bold">
-                                3.8 <i class="fa-solid fa-star text-[10px] ml-1"></i>
-                            </span>
-                            <span>(192 reviews)</span>
-                            <span class="text-gray-300">•</span>
-                            <span>GH₵ 50–100</span>
-                        </div>
-                    </div>
-                </div>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Home</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700">About Mega Height</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Services & Stationery</a>
+      <a href="#gallery" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Shop Photos</a>
+      <a href="#hours-location" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Hours & Directions</a>
+      <a href="#creator" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700">About Duah Raymond</a>
+      <div class="pt-2 grid grid-cols-2 gap-2">
+        <a href="tel:0246198904" class="flex items-center justify-center gap-2 bg-brand-700 text-white text-sm font-semibold py-2.5 rounded-xl">
+          <i class="fa-solid fa-phone"></i> Call Now
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Mega+Height+Enterprise+Atimatim+Junction+Bus+Stop+Kumasi" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-slate-100 text-slate-800 text-sm font-semibold py-2.5 rounded-xl">
+          <i class="fa-solid fa-diamond-turn-right text-brand-700"></i> Directions
+        </a>
+      </div>
+    </div>
+  </header>
 
-                <!-- Navigation Links -->
-                <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-gray-700">
-                    <a href="#hero" class="hover:text-amber-600 transition-colors">Home</a>
-                    <a href="#menu" class="hover:text-amber-600 transition-colors">Our Menu</a>
-                    <a href="#reviews" class="hover:text-amber-600 transition-colors">Reviews</a>
-                    <a href="#contact" class="hover:text-amber-600 transition-colors">Location & Contact</a>
-                </nav>
+  <!-- 1. HERO SECTION -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 text-white py-16 sm:py-24 lg:py-28">
+    <!-- Subtle geometric background accent -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-accent-400 blur-3xl"></div>
+      <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-brand-400 blur-3xl"></div>
+    </div>
 
-                <!-- Actions Button -->
-                <div class="flex items-center gap-3">
-                    <a href="tel:0505566555" class="hidden sm:inline-flex items-center gap-2 bg-amber-50 text-amber-700 hover:bg-amber-100 font-bold px-4 py-2.5 rounded-xl text-sm transition-all border border-amber-200">
-                        <i class="fa-solid fa-phone text-amber-600"></i>
-                        <span>050 556 6555</span>
-                    </a>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Google Rating & Verified Pill -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-2 rounded-2xl text-xs sm:text-sm">
+            <span class="flex items-center text-accent-400 gap-0.5" aria-label="4.3 out of 5 stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+            </span>
+            <span class="font-bold text-white">4.3 / 5</span>
+            <span class="text-slate-300">(14 Google Reviews)</span>
+            <span class="hidden sm:inline text-slate-400">•</span>
+            <span class="text-emerald-300 font-medium flex items-center gap-1">
+              <i class="fa-solid fa-circle-check"></i> 10+ Years in Kumasi
+            </span>
+          </div>
 
-                    <!-- Cart Toggle Button -->
-                    <button onclick="toggleCart()" class="relative bg-gray-900 hover:bg-black text-white p-3 rounded-xl transition-all shadow-md flex items-center gap-2">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <span class="hidden sm:inline text-sm font-bold">Cart</span>
-                        <span id="cart-count-badge" class="absolute -top-2 -right-2 bg-amber-500 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white">0</span>
-                    </button>
-                </div>
-            </div>
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            Mega Height Enterprise
+            <span class="block text-accent-400 text-xl sm:text-3xl lg:text-4xl font-bold mt-2">
+              Home of Quality Print and Stationery
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+            Your trusted one-stop hub at <strong class="text-white">Atimatim Junction Bus Stop, Kumasi</strong>. For over a decade, we have equipped students, schools, offices, and local businesses with dependable stationery supplies, commercial printing, large-format banners, and custom embroidery.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="tel:0246198904" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-accent-500 hover:bg-accent-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-phone"></i>
+              <span>Call Now (024 619 8904)</span>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Mega+Height+Enterprise+Atimatim+Junction+Bus+Stop+Kumasi" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl backdrop-blur-sm transition">
+              <i class="fa-solid fa-location-arrow text-accent-400"></i>
+              <span>Get Directions</span>
+            </a>
+
+            <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-slate-200 hover:text-white font-semibold px-4 py-3.5 rounded-xl transition">
+              <span>Explore Services</span>
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+            </a>
+          </div>
         </div>
-    </header>
 
-    <!-- HERO SECTION -->
-    <section id="hero" class="relative bg-stone-900 text-white py-16 lg:py-24 overflow-hidden">
-        <div class="absolute inset-0 opacity-40">
-            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80" alt="Restaurant Background" class="w-full h-full object-cover">
+        <!-- Right Hero Summary Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Business Snapshot</span>
+                <h2 class="text-xl font-bold text-slate-900 mt-0.5">Visit Our Kumasi Shop</h2>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-store"></i>
+              </div>
+            </div>
+
+            <ul class="space-y-4 my-5 text-sm">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-map-pin text-brand-600 mt-1 w-4 text-center"></i>
+                <div>
+                  <span class="font-semibold text-slate-900 block">Location</span>
+                  <span class="text-slate-600">Atimatim Junction Bus Stop, Kumasi, Ghana</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-clock text-brand-600 mt-1 w-4 text-center"></i>
+                <div>
+                  <span class="font-semibold text-slate-900 block">Opening Hours</span>
+                  <span class="text-slate-600 block">Mon – Fri: 7:00 AM – 6:00 PM</span>
+                  <span class="text-slate-600 block">Saturday: 9:00 AM – 5:30 PM | Sunday: Closed</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-tags text-brand-600 mt-1 w-4 text-center"></i>
+                <div>
+                  <span class="font-semibold text-slate-900 block">Core Specialties</span>
+                  <span class="text-slate-600">School & Office Stationery • General & Large-Format Printing • Gabstar Embroidery</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+              <button onclick="copyPhoneNumber()" class="flex-1 inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm py-3 px-4 rounded-xl transition">
+                <i class="fa-regular fa-copy text-brand-700"></i>
+                <span>Copy 024 619 8904</span>
+              </button>
+              <a href="#quote-form" class="flex-1 inline-flex items-center justify-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm py-3 px-4 rounded-xl transition">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Request Quote</span>
+              </a>
+            </div>
+          </div>
         </div>
-        <div class="absolute inset-0 bg-gradient-to-r from-stone-950 via-stone-900/90 to-transparent"></div>
+      </div>
+    </div>
+  </section>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-bold tracking-wide uppercase">
-                        <i class="fa-solid fa-location-dot"></i> Kumasi's Favorite Spot
-                    </div>
+  <!-- 2. ABOUT US SECTION -->
+  <section id="about" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-700 bg-brand-50 px-3 py-1.5 rounded-lg">
+            Over 10 Years of Excellence
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Serving Kumasi Students, Schools & Businesses Since Day One
+          </h2>
+          <p class="text-slate-600 leading-relaxed text-base">
+            Conveniently situated right at <strong class="text-slate-800">Atimatim Junction Bus Stop in Kumasi</strong>, Mega Height Enterprise has built a solid reputation over more than 10 years as a reliable publisher, printing press, and stationery supplier.
+          </p>
+          <p class="text-slate-600 leading-relaxed text-base">
+            Whether you are a parent preparing your children for a new school term, an institution ordering bulk exercise books, or an organization needing sharp large-format banners, event posters, and custom-embroidered apparel, our experienced team delivers quality on schedule.
+          </p>
 
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
-                        Smoky Ghanaian Jollof & Tasty Bites
-                    </h1>
-
-                    <p class="text-stone-300 text-base sm:text-lg max-w-xl leading-relaxed">
-                        Enjoy rich, mouthwatering Ghanaian Jollof Rice served with golden grilled chicken, banku, turkey tails, burgers, and shawarmas!
-                    </p>
-
-                    <!-- Service Badges -->
-                    <div class="flex flex-wrap gap-4 py-2">
-                        <div class="flex items-center gap-2 bg-stone-800/80 px-3 py-2 rounded-lg border border-stone-700 text-sm font-medium">
-                            <i class="fa-solid fa-utensils text-amber-500"></i> Dine-in
-                        </div>
-                        <div class="flex items-center gap-2 bg-stone-800/80 px-3 py-2 rounded-lg border border-stone-700 text-sm font-medium">
-                            <i class="fa-solid fa-car text-amber-500"></i> Kerbside Pickup
-                        </div>
-                        <div class="flex items-center gap-2 bg-stone-800/80 px-3 py-2 rounded-lg border border-stone-700 text-sm font-medium">
-                            <i class="fa-solid fa-truck-fast text-amber-500"></i> No-Contact Delivery
-                        </div>
-                    </div>
-
-                    <!-- Call to Actions -->
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#menu" class="bg-amber-500 hover:bg-amber-600 text-stone-950 font-extrabold px-8 py-4 rounded-xl shadow-lg transition-all text-center">
-                            View Menu & Order
-                        </a>
-                        <a href="tel:0505566555" class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-4 rounded-xl backdrop-blur-sm transition-all border border-white/20 text-center flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-phone"></i> Call 050 556 6555
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Hero Featured Image -->
-                <div class="relative">
-                    <div class="relative mx-auto max-w-md lg:max-w-none rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 group">
-                        <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=1000&q=80" alt="Smoky Ghanaian Jollof Rice with Grilled Chicken" class="w-full h-[420px] object-cover transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                        
-                        <div class="absolute bottom-6 left-6 right-6 p-4 bg-stone-900/90 backdrop-blur-md rounded-2xl border border-white/10 text-white">
-                            <div class="flex justify-between items-center">
-                                <div>
-                                    <span class="text-xs font-extrabold text-amber-400 uppercase tracking-widest">Featured Special</span>
-                                    <h3 class="text-lg font-bold">Smoky Ghanaian Jollof + Grilled Chicken</h3>
-                                    <p class="text-xs text-stone-300">Served with fried plantains & shito</p>
-                                </div>
-                                <span class="text-lg font-extrabold text-amber-400">GH₵ __</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          <!-- Key Highlights Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3">
+            <div class="bg-slate-50 border border-slate-100 p-4 rounded-2xl">
+              <div class="text-2xl font-extrabold text-brand-700">10+</div>
+              <div class="text-xs font-semibold text-slate-600 mt-1">Years Operating</div>
             </div>
+            <div class="bg-slate-50 border border-slate-100 p-4 rounded-2xl">
+              <div class="text-2xl font-extrabold text-amber-500">4.3 ★</div>
+              <div class="text-xs font-semibold text-slate-600 mt-1">14 Customer Reviews</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-100 p-4 rounded-2xl col-span-2 sm:col-span-1">
+              <div class="text-2xl font-extrabold text-emerald-600">100%</div>
+              <div class="text-xs font-semibold text-slate-600 mt-1">Quality Print & Stock</div>
+            </div>
+          </div>
         </div>
-    </section>
 
-    <!-- QUICK INFO CARDS -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
-        <div class="grid md:grid-cols-4 gap-4">
-            <div class="bg-white p-5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4">
-                <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 font-bold text-xl shrink-0">
-                    <i class="fa-solid fa-star"></i>
-                </div>
-                <div>
-                    <h4 class="text-sm text-gray-500 font-medium">Customer Rating</h4>
-                    <p class="text-lg font-black text-gray-900">3.8 / 5.0 <span class="text-xs font-normal text-gray-500">(192 reviews)</span></p>
-                </div>
+        <!-- Right Value Pillars -->
+        <div class="lg:col-span-6 grid sm:grid-cols-2 gap-5">
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-brand-200 transition">
+            <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-book-open"></i>
             </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Complete Stationery</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Full retail and wholesale stock of exercise books, notebooks, pens, pencils, erasers, crayons, and mathematical sets.
+            </p>
+          </div>
 
-            <div class="bg-white p-5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4">
-                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 font-bold text-xl shrink-0">
-                    <i class="fa-solid fa-clock"></i>
-                </div>
-                <div>
-                    <h4 class="text-sm text-gray-500 font-medium">Working Hours</h4>
-                    <p class="text-lg font-black text-gray-900">Open · Closes 10:30 PM</p>
-                </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-brand-200 transition">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-print"></i>
             </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Modern Printing Press</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Equipped with commercial offset presses and wide-format digital printers for crisp flyers, posters, and documents.
+            </p>
+          </div>
 
-            <div class="bg-white p-5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4">
-                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 font-bold text-xl shrink-0">
-                    <i class="fa-solid fa-wallet"></i>
-                </div>
-                <div>
-                    <h4 class="text-sm text-gray-500 font-medium">Price Range</h4>
-                    <p class="text-lg font-black text-gray-900">GH₵ 50 – 100</p>
-                </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-brand-200 transition">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-shirt"></i>
             </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Custom Embroidery</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Multi-head Gabstar embroidery production for school crests, corporate uniforms, church groups, and branded apparel.
+            </p>
+          </div>
 
-            <div class="bg-white p-5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4">
-                <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 font-bold text-xl shrink-0">
-                    <i class="fa-solid fa-location-dot"></i>
-                </div>
-                <div>
-                    <h4 class="text-sm text-gray-500 font-medium">Location</h4>
-                    <p class="text-lg font-black text-gray-900">Kumasi, Ghana</p>
-                </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-brand-200 transition">
+            <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-handshake"></i>
             </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Trusted Local Hub</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Easy roadside access at Atimatim Junction Bus Stop with friendly customer service and competitive pricing.
+            </p>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- MENU SECTION -->
-    <section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+  <!-- 3. SERVICES & OFFERINGS SECTION -->
+  <section id="services" class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-700 bg-brand-100/70 px-3 py-1.5 rounded-lg mb-3">
+          What We Offer
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Stationery Supplies & Printing Services
+        </h2>
+        <p class="text-slate-600 mt-3 text-base">
+          Browse our core stationery products and professional printing & branding services available in-store at Atimatim Junction.
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-10" role="tablist">
+        <button onclick="filterServices('all')" id="tab-all" class="service-tab active px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-700 text-white shadow-sm transition">
+          All Offerings
+        </button>
+        <button onclick="filterServices('stationery')" id="tab-stationery" class="service-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+          <i class="fa-solid fa-pencil mr-1.5 text-brand-600"></i>School & Office Stationery
+        </button>
+        <button onclick="filterServices('printing')" id="tab-printing" class="service-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+          <i class="fa-solid fa-print mr-1.5 text-amber-500"></i>Printing & Embroidery
+        </button>
+      </div>
+
+      <!-- Services Cards Grid -->
+      <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Item 1: Exercise Books & Notebooks -->
+        <div data-category="stationery" class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-brand-700">Stationery</span>
+              <i class="fa-solid fa-book text-xl text-brand-600"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Exercise Books & Notebooks</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Single and bulk packs of ruled exercise books, hardcover notebooks, lecture pads, and graph books for primary, JHS, SHS, and tertiary students.
+            </p>
+          </div>
+          <button onclick="preselectInquiry('Stationery Order - Exercise Books & Notebooks')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-brand-50 text-brand-700 font-semibold text-xs border border-slate-200 transition">
+            Inquire About Bulk / Retail Stock →
+          </button>
+        </div>
+
+        <!-- Item 2: Writing & Drawing Essentials -->
+        <div data-category="stationery" class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-brand-700">Stationery</span>
+              <i class="fa-solid fa-pen-nib text-xl text-brand-600"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Pens, Pencils, Erasers & Crayons</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Smooth-writing ballpoint pens, HB pencils, dust-free erasers, sharpeners, colored pencils, and wax crayons for everyday classroom and office use.
+            </p>
+          </div>
+          <button onclick="preselectInquiry('Stationery Order - Pens, Pencils & Crayons')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-brand-50 text-brand-700 font-semibold text-xs border border-slate-200 transition">
+            Order Writing Supplies →
+          </button>
+        </div>
+
+        <!-- Item 3: Mathematical Sets & Office Consumables -->
+        <div data-category="stationery" class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-brand-700">Stationery</span>
+              <i class="fa-solid fa-compass-drafting text-xl text-brand-600"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Mathematical Sets & Office Items</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Complete mathematical sets, rulers, A4 printing paper reams, files, envelopes, staplers, and essential office stationery supplies.
+            </p>
+          </div>
+          <button onclick="preselectInquiry('Stationery Order - Math Sets & Office Supplies')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-brand-50 text-brand-700 font-semibold text-xs border border-slate-200 transition">
+            Check Availability →
+          </button>
+        </div>
+
+        <!-- Item 4: General & Offset Document Printing -->
+        <div data-category="printing" class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">Printing</span>
+              <i class="fa-solid fa-file-lines text-xl text-amber-600"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">General & Commercial Printing</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Fast black-and-white and full-color document printing, photocopying, binding, receipt books, letterheads, and school examination papers.
+            </p>
+          </div>
+          <button onclick="preselectInquiry('General Printing & Photocopying')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-amber-50 text-amber-800 font-semibold text-xs border border-slate-200 transition">
+            Request Print Quote →
+          </button>
+        </div>
+
+        <!-- Item 5: Large-Format & Event Posters -->
+        <div data-category="printing" class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">Large Format</span>
+              <i class="fa-solid fa-panorama text-xl text-amber-600"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Banners, Funeral & Event Posters</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Vibrant wide-format flex banners, stickers, memorial/funeral posters, brochures, church flyers, and custom graphic design services.
+            </p>
+          </div>
+          <button onclick="preselectInquiry('Large-Format Banner / Event Poster')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-amber-50 text-amber-800 font-semibold text-xs border border-slate-200 transition">
+            Book Banner / Poster Design →
+          </button>
+        </div>
+
+        <!-- Item 6: Gabstar Computerized Embroidery -->
+        <div data-category="printing" class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Embroidery</span>
+              <i class="fa-solid fa-shirt text-xl text-emerald-600"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Computerized Embroidery & Apparel</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Precision multi-head Gabstar embroidery for school uniforms, Lacoste T-shirts, caps, sashes, and custom branded fabrics.
+            </p>
+          </div>
+          <button onclick="preselectInquiry('Custom Embroidery & T-Shirt Branding')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-emerald-50 text-emerald-800 font-semibold text-xs border border-slate-200 transition">
+            Order Custom Embroidery →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SHOP & WORKSHOP PHOTO SHOWCASE -->
+  <section id="gallery" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-700 bg-brand-50 px-3 py-1.5 rounded-lg mb-3">
+            Inside Mega Height Enterprise
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Our Workshop, Stock & Print Showcase
+          </h2>
+          <p class="text-slate-600 mt-2 max-w-2xl text-base">
+            A look inside our Kumasi operations—from our Gabstar embroidery machines and wide-format digital presses to bulk stationery supplies and custom event poster designs.
+          </p>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Mega+Height+Enterprise+Atimatim+Junction+Bus+Stop+Kumasi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-800">
+          <span>View Google Business Profile</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+      </div>
+
+      <!-- Gallery Grid (Representing the 5 uploaded shop & work photos with Lightbox support) -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Photo Card 1: Multi-Head Gabstar Embroidery Workshop -->
+        <article onclick="openLightbox(0)" class="group cursor-pointer rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-xl transition flex flex-col">
+          <div class="relative h-56 bg-gradient-to-br from-amber-500 via-yellow-500 to-emerald-700 p-5 flex flex-col justify-between overflow-hidden">
+            <!-- Custom SVG Illustration of Gabstar Embroidery Machine -->
+            <svg class="w-full h-36 drop-shadow-md transform group-hover:scale-105 transition duration-300" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="12" width="280" height="36" rx="6" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+              <text x="160" y="35" text-anchor="middle" fill="#1E3A8A" font-family="Inter, sans-serif" font-weight="800" font-size="16" letter-spacing="2">GABSTAR EMBROIDERY</text>
+              <!-- Needles / Heads -->
+              <rect x="65" y="48" width="12" height="24" rx="2" fill="#334155"/>
+              <rect x="115" y="48" width="12" height="24" rx="2" fill="#334155"/>
+              <rect x="165" y="48" width="12" height="24" rx="2" fill="#334155"/>
+              <rect x="215" y="48" width="12" height="24" rx="2" fill="#334155"/>
+              <line x1="71" y1="72" x2="71" y2="88" stroke="#E2E8F0" stroke-width="2"/>
+              <line x1="121" y1="72" x2="121" y2="88" stroke="#E2E8F0" stroke-width="2"/>
+              <line x1="171" y1="72" x2="171" y2="88" stroke="#E2E8F0" stroke-width="2"/>
+              <line x1="221" y1="72" x2="221" y2="88" stroke="#E2E8F0" stroke-width="2"/>
+              <!-- Embroidery Hoop & Fabric -->
+              <ellipse cx="160" cy="108" rx="115" ry="22" fill="#FEF08A" stroke="#15803D" stroke-width="5"/>
+              <text x="160" y="113" text-anchor="middle" fill="#1E40AF" font-family="Inter, sans-serif" font-weight="800" font-size="14">MEGA HEIGHT</text>
+            </svg>
+            <div class="flex items-center justify-between text-xs font-semibold text-white">
+              <span class="bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-lg">Embroidery Unit</span>
+              <span class="bg-white/25 backdrop-blur-sm px-2.5 py-1 rounded-lg"><i class="fa-solid fa-expand mr-1"></i>Inspect</span>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between bg-white">
             <div>
-                <span class="text-amber-600 font-extrabold text-xs uppercase tracking-widest block mb-1">Delicious Offerings</span>
-                <h2 class="text-3xl md:text-4xl font-black text-gray-900">King's Bite Menu</h2>
+              <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-700 transition">Gabstar Computerized Embroidery</h3>
+              <p class="text-sm text-slate-600 mt-1.5">
+                High-precision multi-head Gabstar machines stitching crisp school crests, custom text, and logos onto yellow and green garments.
+              </p>
             </div>
+            <span class="text-xs font-semibold text-brand-600 mt-3 inline-block">Photo 1 of 5 • Workshop Floor</span>
+          </div>
+        </article>
 
-            <!-- Filter Buttons -->
-            <div class="flex flex-wrap gap-2">
-                <button onclick="filterMenu('all')" class="menu-filter-btn active bg-amber-500 text-white font-bold px-4 py-2 rounded-xl text-sm shadow-sm transition-all">
-                    All Items
-                </button>
-                <button onclick="filterMenu('jollof')" class="menu-filter-btn bg-white hover:bg-amber-50 text-gray-700 font-semibold px-4 py-2 rounded-xl text-sm border border-gray-200 transition-all">
-                    Jollof & Rice
-                </button>
-                <button onclick="filterMenu('local')" class="menu-filter-btn bg-white hover:bg-amber-50 text-gray-700 font-semibold px-4 py-2 rounded-xl text-sm border border-gray-200 transition-all">
-                    Local Dishes
-                </button>
-                <button onclick="filterMenu('fastfood')" class="menu-filter-btn bg-white hover:bg-amber-50 text-gray-700 font-semibold px-4 py-2 rounded-xl text-sm border border-gray-200 transition-all">
-                    Burgers & Shawarma
-                </button>
-                <button onclick="filterMenu('drinks')" class="menu-filter-btn bg-white hover:bg-amber-50 text-gray-700 font-semibold px-4 py-2 rounded-xl text-sm border border-gray-200 transition-all">
-                    Drinks
-                </button>
+        <!-- Photo Card 2: Bulk Stationery & Customer Service Counter -->
+        <article onclick="openLightbox(1)" class="group cursor-pointer rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-xl transition flex flex-col">
+          <div class="relative h-56 bg-gradient-to-br from-brand-700 via-brand-800 to-slate-900 p-5 flex flex-col justify-between overflow-hidden">
+            <!-- Custom SVG Illustration of Stacked Exercise Books & Stationery -->
+            <svg class="w-full h-36 drop-shadow-md transform group-hover:scale-105 transition duration-300" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Stack of Yellow Wrapped Exercise Book Packs -->
+              <rect x="35" y="75" width="110" height="22" rx="4" fill="#FACC15" stroke="#854D0E" stroke-width="2"/>
+              <rect x="35" y="53" width="110" height="22" rx="4" fill="#FEF08A" stroke="#854D0E" stroke-width="2"/>
+              <rect x="35" y="31" width="110" height="22" rx="4" fill="#FACC15" stroke="#854D0E" stroke-width="2"/>
+              <text x="90" y="46" text-anchor="middle" fill="#713F12" font-family="Inter, sans-serif" font-weight="800" font-size="10">EXERCISE BOOKS</text>
+              <!-- Second Stack of Notebooks -->
+              <rect x="170" y="65" width="115" height="32" rx="4" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2"/>
+              <rect x="170" y="38" width="115" height="27" rx="4" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2"/>
+              <text x="227" y="55" text-anchor="middle" fill="#1E3A8A" font-family="Inter, sans-serif" font-weight="800" font-size="10">WHOLESALE & RETAIL</text>
+              <!-- Pens & Math Set Accent -->
+              <rect x="55" y="108" width="210" height="14" rx="7" fill="#38BDF8" fill-opacity="0.25"/>
+            </svg>
+            <div class="flex items-center justify-between text-xs font-semibold text-white">
+              <span class="bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-lg">Stationery Stock</span>
+              <span class="bg-white/25 backdrop-blur-sm px-2.5 py-1 rounded-lg"><i class="fa-solid fa-expand mr-1"></i>Inspect</span>
             </div>
-        </div>
-
-        <!-- Menu Grid -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-container">
-            <!-- Items rendered via JavaScript -->
-        </div>
-    </section>
-
-    <!-- REVIEWS SECTION -->
-    <section id="reviews" class="bg-amber-50/60 py-16 border-y border-amber-100/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-amber-600 font-extrabold text-xs uppercase tracking-widest block mb-1">Customer Reviews</span>
-                <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-3">What Customers Say</h2>
-                <div class="flex items-center justify-center gap-2 text-amber-500 font-black text-xl">
-                    <span>3.8</span>
-                    <div class="flex text-amber-400 text-sm">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star-half-stroke"></i>
-                    </div>
-                    <span class="text-sm font-semibold text-gray-500">(192 reviews)</span>
-                </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-700 transition">Bulk Exercise Books & Shop Front</h3>
+              <p class="text-sm text-slate-600 mt-1.5">
+                Fresh bales of school exercise books, notebooks, and stationery supplies ready for students, parents, and school administrators in Kumasi.
+              </p>
             </div>
+            <span class="text-xs font-semibold text-brand-600 mt-3 inline-block">Photo 2 of 5 • Atimatim Storefront</span>
+          </div>
+        </article>
 
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- Verified Review -->
-                <div class="bg-white p-6 rounded-2xl shadow-md border border-amber-200/50">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-amber-500 text-white font-black flex items-center justify-center text-lg">
-                                M
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-gray-900 text-sm">Mavis Anane</h4>
-                                <p class="text-xs text-gray-400">1 review · 3 photos</p>
-                            </div>
-                        </div>
-                        <span class="text-xs font-semibold text-gray-400">2 years ago</span>
-                    </div>
-                    <div class="flex text-amber-400 text-xs mb-3">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p class="text-gray-700 text-sm leading-relaxed italic">
-                        "I had a great experience at the place. Their food is so delicious and their customer service is top notch. I recommend to you all in Kumasi."
-                    </p>
-                </div>
-
-                <!-- Review 2 -->
-                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-blue-600 text-white font-black flex items-center justify-center text-lg">
-                                K
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-gray-900 text-sm">Kwaku Osei</h4>
-                                <p class="text-xs text-gray-400">Local Guide · 14 reviews</p>
-                            </div>
-                        </div>
-                        <span class="text-xs font-semibold text-gray-400">5 months ago</span>
-                    </div>
-                    <div class="flex text-amber-400 text-xs mb-3">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-regular fa-star"></i>
-                    </div>
-                    <p class="text-gray-700 text-sm leading-relaxed">
-                        "The Ghanaian Jollof here hits the right spot! Highly recommended if you are around Kumasi and need quick takeaway."
-                    </p>
-                </div>
-
-                <!-- Review 3 -->
-                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-green-600 text-white font-black flex items-center justify-center text-lg">
-                                E
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-gray-900 text-sm">Emmanuel Mensah</h4>
-                                <p class="text-xs text-gray-400">4 reviews</p>
-                            </div>
-                        </div>
-                        <span class="text-xs font-semibold text-gray-400">1 year ago</span>
-                    </div>
-                    <div class="flex text-amber-400 text-xs mb-3">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p class="text-gray-700 text-sm leading-relaxed">
-                        "Fast kerbside pickup! Banku with tilapia and hot pepper was super fresh."
-                    </p>
-                </div>
+        <!-- Photo Card 3: Wide-Format Digital Printer -->
+        <article onclick="openLightbox(2)" class="group cursor-pointer rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-xl transition flex flex-col">
+          <div class="relative h-56 bg-gradient-to-br from-rose-700 via-slate-800 to-slate-950 p-5 flex flex-col justify-between overflow-hidden">
+            <!-- Custom SVG Illustration of Large-Format Digital Printer -->
+            <svg class="w-full h-36 drop-shadow-md transform group-hover:scale-105 transition duration-300" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- CMYK Ink Bottles -->
+              <rect x="180" y="12" width="14" height="24" rx="2" fill="#06B6D4"/>
+              <rect x="198" y="12" width="14" height="24" rx="2" fill="#EC4899"/>
+              <rect x="216" y="12" width="14" height="24" rx="2" fill="#EAB308"/>
+              <rect x="234" y="12" width="14" height="24" rx="2" fill="#1E293B" stroke="#94A3B8"/>
+              <!-- Main Large Format Plotter Body -->
+              <rect x="30" y="38" width="260" height="44" rx="6" fill="#DC2626" stroke="#F8FAFC" stroke-width="2"/>
+              <rect x="65" y="46" width="190" height="28" rx="3" fill="#0F172A"/>
+              <!-- Printed Banner Roll Coming Out -->
+              <path d="M75 68 H245 L258 122 H62 L75 68 Z" fill="#F8FAFC"/>
+              <rect x="85" y="80" width="150" height="10" rx="2" fill="#1D4ED8"/>
+              <rect x="95" y="96" width="130" height="8" rx="2" fill="#F59E0B"/>
+              <text x="160" y="115" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-weight="700" font-size="9">WIDE-FORMAT BANNER PRINT</text>
+            </svg>
+            <div class="flex items-center justify-between text-xs font-semibold text-white">
+              <span class="bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-lg">Large-Format Press</span>
+              <span class="bg-white/25 backdrop-blur-sm px-2.5 py-1 rounded-lg"><i class="fa-solid fa-expand mr-1"></i>Inspect</span>
             </div>
-        </div>
-    </section>
-
-    <!-- LOCATION & CONTACT -->
-    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
-            <div class="space-y-6">
-                <div>
-                    <span class="text-amber-600 font-extrabold text-xs uppercase tracking-widest block mb-1">Find & Contact Us</span>
-                    <h2 class="text-3xl md:text-4xl font-black text-gray-900">Visit King's Bite Today</h2>
-                </div>
-
-                <div class="space-y-4">
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center font-bold text-lg shrink-0 mt-1">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-900">Location / Plus Code</h4>
-                            <p class="text-gray-600 text-sm">P9VQ+H9 Kumasi, Ghana</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center font-bold text-lg shrink-0 mt-1">
-                            <i class="fa-solid fa-phone"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-900">Phone Order Number</h4>
-                            <a href="tel:0505566555" class="text-amber-600 font-bold hover:underline">050 556 6555</a>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center font-bold text-lg shrink-0 mt-1">
-                            <i class="fa-solid fa-clock"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-900">Opening Hours</h4>
-                            <p class="text-gray-600 text-sm">Open Daily · Closes at 10:30 PM</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap gap-4 pt-4">
-                    <a href="https://maps.google.com/?q=P9VQ%2BH9+Kumasi" target="_blank" class="bg-gray-900 hover:bg-black text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition-all inline-flex items-center gap-2">
-                        <i class="fa-solid fa-diamond-turn-right text-amber-400"></i> Get Directions
-                    </a>
-                    <a href="tel:0505566555" class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-6 py-3.5 rounded-xl shadow-md transition-all inline-flex items-center gap-2">
-                        <i class="fa-solid fa-phone"></i> Call to Order (050 556 6555)
-                    </a>
-                </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-700 transition">Wide-Format Digital Banner Printer</h3>
+              <p class="text-sm text-slate-600 mt-1.5">
+                High-resolution large-format printing machine producing weather-resistant flex banners, vinyl stickers, and outdoor signage.
+              </p>
             </div>
+            <span class="text-xs font-semibold text-brand-600 mt-3 inline-block">Photo 3 of 5 • Digital Print Room</span>
+          </div>
+        </article>
 
-            <div class="bg-gray-100 rounded-3xl overflow-hidden shadow-xl border border-gray-200 h-[380px] relative flex flex-col items-center justify-center p-6 text-center">
-                <div class="w-16 h-16 bg-amber-500 text-white rounded-full flex items-center justify-center text-2xl font-black mb-4 animate-bounce">
-                    <i class="fa-solid fa-location-dot"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-1">King's Bite Fast Food</h3>
-                <p class="text-gray-500 text-sm mb-4">P9VQ+H9 Kumasi, Ashanti Region, Ghana</p>
-                <a href="https://maps.google.com/?q=P9VQ%2BH9+Kumasi" target="_blank" class="bg-white hover:bg-gray-50 text-amber-600 border border-amber-300 font-extrabold px-6 py-2.5 rounded-xl shadow-sm text-sm">
-                    Open Google Maps
-                </a>
+        <!-- Photo Card 4: Event & Memorial Poster Design -->
+        <article onclick="openLightbox(3)" class="group cursor-pointer rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-xl transition flex flex-col">
+          <div class="relative h-56 bg-gradient-to-br from-sky-600 via-brand-700 to-indigo-900 p-5 flex flex-col justify-between overflow-hidden">
+            <!-- Custom SVG Illustration of Commemorative / Event Poster Layout -->
+            <svg class="w-full h-36 drop-shadow-md transform group-hover:scale-105 transition duration-300" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="75" y="8" width="170" height="124" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+              <rect x="75" y="8" width="170" height="58" rx="8" fill="#0284C7"/>
+              <circle cx="128" cy="40" r="18" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="2"/>
+              <circle cx="192" cy="40" r="18" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="2"/>
+              <rect x="115" y="60" width="90" height="16" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+              <text x="160" y="71" text-anchor="middle" fill="#92400E" font-family="Inter, sans-serif" font-weight="800" font-size="8">CALLED TO GLORY</text>
+              <rect x="92" y="84" width="136" height="8" rx="2" fill="#1E3A8A"/>
+              <rect x="105" y="97" width="110" height="6" rx="2" fill="#DC2626"/>
+              <rect x="75" y="114" width="170" height="18" rx="4" fill="#1E3A8A"/>
+              <text x="160" y="126" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="7">CUSTOM EVENT & FUNERAL POSTERS</text>
+            </svg>
+            <div class="flex items-center justify-between text-xs font-semibold text-white">
+              <span class="bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-lg">Graphic Design</span>
+              <span class="bg-white/25 backdrop-blur-sm px-2.5 py-1 rounded-lg"><i class="fa-solid fa-expand mr-1"></i>Inspect</span>
             </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-stone-950 text-stone-400 py-12 border-t border-stone-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-stone-500">
-            <p>&copy; <script>document.write(new Date().getFullYear())</script> King's Bite Fast Food Kumasi. All Rights Reserved.</p>
-        </div>
-    </footer>
-
-    <!-- CART SIDE DRAWER -->
-    <div id="cart-drawer" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-300">
-        <!-- Backdrop -->
-        <div onclick="toggleCart()" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
-
-        <!-- Cart Panel -->
-        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300" id="cart-panel">
-            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-bag-shopping text-amber-600 text-xl"></i>
-                    <h3 class="text-lg font-extrabold text-gray-900">Your Basket / Cart</h3>
-                </div>
-                <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-700 transition">Memorial & Event Poster Publishing</h3>
+              <p class="text-sm text-slate-600 mt-1.5">
+                Custom-designed commemorative celebration-of-life posters, funeral brochures, and invitation cards printed in rich full color.
+              </p>
             </div>
+            <span class="text-xs font-semibold text-brand-600 mt-3 inline-block">Photo 4 of 5 • Publishing & Design</span>
+          </div>
+        </article>
 
-            <!-- Items Container -->
-            <div id="cart-items" class="p-6 overflow-y-auto flex-1 space-y-4">
-                <div class="text-center py-12 text-gray-400">
-                    <i class="fa-solid fa-basket-shopping text-4xl mb-3 block"></i>
-                    <p class="font-medium">Your basket is currently empty</p>
-                </div>
+        <!-- Photo Card 5: Commercial Offset Printing & Finishing Floor -->
+        <article onclick="openLightbox(4)" class="group cursor-pointer rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-xl transition flex flex-col sm:col-span-2 lg:col-span-2">
+          <div class="relative h-56 bg-gradient-to-r from-slate-800 via-brand-900 to-slate-800 p-5 flex flex-col justify-between overflow-hidden">
+            <!-- Custom SVG Illustration of Offset Press Rollers & Stacked Paper -->
+            <svg class="w-full h-36 drop-shadow-md transform group-hover:scale-105 transition duration-300" viewBox="0 0 520 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left Offset Press Unit -->
+              <rect x="40" y="20" width="180" height="100" rx="8" fill="#334155" stroke="#94A3B8" stroke-width="2"/>
+              <rect x="65" y="38" width="130" height="24" rx="12" fill="#E2E8F0"/>
+              <rect x="65" y="72" width="130" height="20" rx="10" fill="#94A3B8"/>
+              <text x="130" y="112" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="700" font-size="10">COMMERCIAL OFFSET PRESS</text>
+              <!-- Center Arrow -->
+              <path d="M240 70 H280" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+              <path d="M272 60 L284 70 L272 80" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Right Finished Print & Paper Reams -->
+              <rect x="305" y="30" width="175" height="90" rx="8" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+              <rect x="325" y="45" width="60" height="60" rx="4" fill="#FFFFFF"/>
+              <rect x="395" y="45" width="65" height="26" rx="4" fill="#DBEAFE"/>
+              <rect x="395" y="79" width="65" height="26" rx="4" fill="#FEF3C7"/>
+              <text x="392" y="115" text-anchor="middle" fill="#FBBF24" font-family="Inter, sans-serif" font-weight="700" font-size="9">BULK FINISHING & PACKAGING</text>
+            </svg>
+            <div class="flex items-center justify-between text-xs font-semibold text-white">
+              <span class="bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-lg">Production & Finishing</span>
+              <span class="bg-white/25 backdrop-blur-sm px-2.5 py-1 rounded-lg"><i class="fa-solid fa-expand mr-1"></i>Inspect</span>
             </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-700 transition">Offset Printing Press & Production Floor</h3>
+              <p class="text-sm text-slate-600 mt-1.5">
+                Heavy-duty offset printing cylinders, computerized embroidery monitors, and dedicated collation tables ensuring fast turnaround for bulk orders in Kumasi.
+              </p>
+            </div>
+            <span class="text-xs font-semibold text-brand-600 mt-3 inline-block">Photo 5 of 5 • Full Production Line</span>
+          </div>
+        </article>
 
-            <!-- Cart Footer / Order Button -->
-            <div class="p-6 bg-gray-50 border-t border-gray-100 space-y-3">
-                <a href="tel:0505566555" class="w-full bg-amber-500 hover:bg-amber-600 text-stone-950 font-black py-4 rounded-xl shadow-lg transition-all text-center flex items-center justify-center gap-2 text-base">
-                    <i class="fa-solid fa-phone"></i> Order via Phone Call (050 556 6555)
-                </a>
-                <p class="text-center text-xs text-gray-400">Clicking order will dial 050 556 6555 to place your order with us directly.</p>
-            </div>
-        </div>
+      </div>
     </div>
+  </section>
 
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        // MENU DATA: Prices left blank ("GH₵ __")
-        const menuItems = [
-            {
-                id: 1,
-                name: "Smoky Ghanaian Jollof + Grilled Chicken",
-                category: "jollof",
-                priceText: "GH₵ __",
-                desc: "Rich Ghanaian spicy Jollof rice served with golden grilled chicken, fried plantains, and hot shito.",
-                image: "",
-                popular: true
-            },
-            {
-                id: 2,
-                name: "Banku with Grilled Tilapia & Pepper",
-                category: "local",
-                priceText: "GH₵ __",
-                desc: "Fresh corn & cassava banku served with grilled tilapia, ground hot pepper salsa, and fresh onions.",
-                image: "",
-                popular: true
-            },
-            {
-                id: 3,
-                name: "Special Fried Rice + Chicken",
-                category: "jollof",
-                priceText: "GH₵ __",
-                desc: "Savory vegetable fried rice paired with spiced fried chicken.",
-                image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80",
-                popular: false
-            },
-            {
-                id: 4,
-                name: "King's Special Beef Burger",
-                category: "fastfood",
-                priceText: "GH₵ __",
-                desc: "Grilled beef patty topped with cheese, lettuce, tomato, and special sauce.",
-                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
-                popular: false
-            },
-            {
-                id: 5,
-                name: "Chicken Shawarma Wrap",
-                category: "fastfood",
-                priceText: "GH₵ __",
-                desc: "Sliced grilled chicken, fresh veggies, and garlic cream wrapped in warm flatbread.",
-                image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80",
-                popular: false
-            },
-            {
-                id: 6,
-                name: "Chofi (Fried Turkey Tail), Yam Chips & Noodles Platter",
-                category: "local",
-                priceText: "GH₵ __",
-                desc: "Crispy fried turkey tails served with golden-yellow yam chips, seasoned noodles topped with a sliced hard-boiled egg, fresh salad, and dark spicy shito sauce.",
-                image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80",
-                popular: true
-            },
-            {
-                id: 7,
-                name: "Chilled Sobolo / Ginger Drink",
-                category: "drinks",
-                priceText: "GH₵ __",
-                desc: "Fresh natural hibiscus and ginger juice blend.",
-                image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80",
-                popular: false
-            }
-        ];
+  <!-- 5. BUSINESS HOURS, LOCATION & INTERACTIVE QUOTE FORM -->
+  <section id="hours-location" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10">
 
-        let cart = [];
+        <!-- Left Column: Hours & Directions -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-700 bg-brand-100/70 px-3 py-1.5 rounded-lg mb-3">
+              Visit or Contact Us
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Hours & Location
+            </h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base">
+              Find us right at Atimatim Junction Bus Stop in Kumasi, or call ahead to check stationery stock and print turnaround times.
+            </p>
+          </div>
 
-        // RENDER MENU
-        function renderMenu(items) {
-            const container = document.getElementById('menu-container');
-            container.innerHTML = items.map(item => `
-                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 flex flex-col justify-between group">
-                    <div>
-                        <div class="relative overflow-hidden h-48">
-                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                            ${item.popular ? `<span class="absolute top-3 right-3 bg-amber-500 text-white text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider shadow">Popular</span>` : ''}
-                        </div>
-                        <div class="p-5">
-                            <div class="flex justify-between items-start gap-2 mb-2">
-                                <h3 class="font-bold text-gray-900 text-lg leading-snug">${item.name}</h3>
-                                <span class="font-extrabold text-amber-600 text-lg shrink-0">${item.priceText}</span>
-                            </div>
-                            <p class="text-gray-500 text-xs leading-relaxed mb-4">${item.desc}</p>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5">
-                        <button onclick="addToCart(${item.id})" class="w-full bg-stone-900 hover:bg-amber-500 hover:text-stone-950 text-white font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2 text-sm shadow-md">
-                            <i class="fa-solid fa-cart-plus"></i> Add to Basket / Cart
-                        </button>
-                    </div>
+          <!-- Hours Card -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-regular fa-clock text-brand-600"></i>
+                <span>Opening Hours</span>
+              </h3>
+              <span id="card-status-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Open • Closes 6:00 PM
+              </span>
+            </div>
+
+            <dl class="divide-y divide-slate-100 text-sm">
+              <div class="py-2.5 flex justify-between">
+                <dt class="font-medium text-slate-700">Monday – Friday</dt>
+                <dd class="font-semibold text-slate-900">7:00 AM – 6:00 PM</dd>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <dt class="font-medium text-slate-700">Saturday</dt>
+                <dd class="font-semibold text-slate-900">9:00 AM – 5:30 PM</dd>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <dt class="font-medium text-slate-700">Sunday</dt>
+                <dd class="font-semibold text-rose-600">Closed</dd>
+              </div>
+            </dl>
+
+            <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
+              <span>Note: Public holidays such as <strong>Farmers' Day</strong> may affect opening hours. Please call ahead to confirm.</span>
+            </div>
+          </div>
+
+          <!-- Address & Contact Card -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Shop Address</h4>
+                <p class="text-sm text-slate-600 mt-0.5">Atimatim Junction Bus Stop, Kumasi, Ashanti Region, Ghana</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Phone / Direct Line</h4>
+                <p class="text-sm text-slate-600 mt-0.5">024 619 8904</p>
+              </div>
+            </div>
+
+            <div class="pt-2 grid grid-cols-2 gap-3">
+              <a href="tel:0246198904" class="inline-flex items-center justify-center gap-2 bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                <i class="fa-solid fa-phone"></i>
+                <span>Call Shop</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Mega+Height+Enterprise+Atimatim+Junction+Bus+Stop+Kumasi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                <i class="fa-solid fa-map-location-dot text-accent-400"></i>
+                <span>Google Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Quick Order / Quote Builder -->
+        <div id="quote-form" class="lg:col-span-7">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm h-full flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-lg mb-2">
+                Fast Order & Inquiry
+              </span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                Request a Stationery or Print Quote
+              </h3>
+              <p class="text-sm text-slate-600 mt-1">
+                Fill in your items or printing details below to prepare a quick summary you can send via WhatsApp or review before calling <strong>024 619 8904</strong>.
+              </p>
+
+              <form id="inquiry-form" onsubmit="handleQuoteSubmit(event)" class="mt-6 space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="cust-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Your Name *</label>
+                    <input type="text" id="cust-name" required placeholder="e.g., Kwame Mensah" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition" />
+                  </div>
+                  <div>
+                    <label for="cust-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone Number *</label>
+                    <input type="tel" id="cust-phone" required placeholder="e.g., 024 XXX XXXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition" />
+                  </div>
                 </div>
-            `).join('');
-        }
 
-        // FILTER MENU
-        function filterMenu(category) {
-            document.querySelectorAll('.menu-filter-btn').forEach(btn => {
-                btn.classList.remove('bg-amber-500', 'text-white');
-                btn.classList.add('bg-white', 'text-gray-700');
-            });
-
-            event.target.classList.remove('bg-white', 'text-gray-700');
-            event.target.classList.add('bg-amber-500', 'text-white');
-
-            if (category === 'all') {
-                renderMenu(menuItems);
-            } else {
-                const filtered = menuItems.filter(item => item.category === category);
-                renderMenu(filtered);
-            }
-        }
-
-        // CART LOGIC
-        function addToCart(id) {
-            const item = menuItems.find(i => i.id === id);
-            const existing = cart.find(c => c.id === id);
-            
-            if (existing) {
-                existing.qty++;
-            } else {
-                cart.push({ ...item, qty: 1 });
-            }
-            updateCartUI();
-            openCart();
-        }
-
-        function updateCartUI() {
-            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
-
-            document.getElementById('cart-count-badge').textContent = totalCount;
-
-            const container = document.getElementById('cart-items');
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-12 text-gray-400">
-                        <i class="fa-solid fa-basket-shopping text-4xl mb-3 block"></i>
-                        <p class="font-medium">Your basket is currently empty</p>
-                    </div>`;
-                return;
-            }
-
-            container.innerHTML = cart.map(item => `
-                <div class="flex items-center justify-between gap-3 border-b border-gray-100 pb-3">
-                    <div>
-                        <h4 class="font-bold text-gray-900 text-sm">${item.name}</h4>
-                        <p class="text-xs text-amber-600 font-bold">Qty: ${item.qty}</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded bg-gray-100 font-bold text-xs hover:bg-gray-200">-</button>
-                        <span class="text-xs font-bold">${item.qty}</span>
-                        <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded bg-gray-100 font-bold text-xs hover:bg-gray-200">+</button>
-                    </div>
+                <div>
+                  <label for="service-type" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Service Category *</label>
+                  <select id="service-type" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition">
+                    <option value="Stationery Order - Exercise Books & Notebooks">Stationery Order – Exercise Books & Notebooks</option>
+                    <option value="Stationery Order - Pens, Pencils & Crayons">Stationery Order – Pens, Pencils, Erasers & Crayons</option>
+                    <option value="Stationery Order - Math Sets & Office Supplies">Stationery Order – Math Sets & Office Supplies</option>
+                    <option value="General Printing & Photocopying">General Printing & Photocopying</option>
+                    <option value="Large-Format Banner / Event Poster">Large-Format Banner / Funeral & Event Poster</option>
+                    <option value="Custom Embroidery & T-Shirt Branding">Custom Gabstar Embroidery & T-Shirt Branding</option>
+                  </select>
                 </div>
-            `).join('');
-        }
 
-        function changeQty(id, delta) {
-            const item = cart.find(c => c.id === id);
-            if (item) {
-                item.qty += delta;
-                if (item.qty <= 0) {
-                    cart = cart.filter(c => c.id !== id);
-                }
-            }
-            updateCartUI();
-        }
+                <div>
+                  <label for="order-details" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Items, Quantities or Print Specs *</label>
+                  <textarea id="order-details" rows="4" required placeholder="Describe what you need (e.g., 5 packs of Note 1 exercise books, 10 mathematical sets, or 2 large event banners)..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition"></textarea>
+                </div>
 
-        function toggleCart() {
-            const drawer = document.getElementById('cart-drawer');
-            const panel = document.getElementById('cart-panel');
-            
-            if (drawer.classList.contains('invisible')) {
-                openCart();
-            } else {
-                panel.classList.add('translate-x-full');
-                drawer.classList.add('opacity-0');
-                setTimeout(() => {
-                    drawer.classList.add('invisible');
-                }, 300);
-            }
-        }
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-sm transition">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>Generate Inquiry Summary</span>
+                  </button>
+                  <button type="button" onclick="sendViaWhatsApp()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-sm transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Send via WhatsApp</span>
+                  </button>
+                </div>
+              </form>
+            </div>
 
-        function openCart() {
-            const drawer = document.getElementById('cart-drawer');
-            const panel = document.getElementById('cart-panel');
-            drawer.classList.remove('invisible', 'opacity-0');
-            panel.classList.remove('translate-x-full');
-        }
+            <!-- Generated Inquiry Preview Box -->
+            <div id="inquiry-preview-box" class="hidden mt-6 p-4 rounded-xl bg-brand-50 border border-brand-200 text-sm text-slate-800">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-bold text-brand-900"><i class="fa-solid fa-receipt mr-1.5"></i>Prepared Order Summary</span>
+                <button onclick="copyInquiryText()" class="text-xs font-semibold text-brand-700 hover:underline">Copy Text</button>
+              </div>
+              <pre id="inquiry-summary-text" class="whitespace-pre-wrap font-sans text-xs text-slate-700 bg-white p-3 rounded-lg border border-brand-100"></pre>
+            </div>
+          </div>
+        </div>
 
-        // INITIAL LOAD
-        window.onload = () => {
-            renderMenu(menuItems);
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CREATED & MAINTAINED BY DUAH RAYMOND (DEDICATED ABOUT CREATOR SECTION) -->
+  <section id="creator" class="py-16 bg-white border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-slate-900 via-brand-950 to-slate-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl border border-slate-800 relative overflow-hidden">
+        <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-brand-600/20 blur-2xl pointer-events-none"></div>
+
+        <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-start sm:items-center gap-4 sm:gap-5">
+            <!-- Developer Monogram Avatar -->
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-accent-400 to-amber-600 text-slate-950 flex items-center justify-center font-extrabold text-2xl sm:text-3xl shadow-lg shrink-0">
+              DR
+            </div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent-400 bg-white/10 px-3 py-1 rounded-full mb-2">
+                <i class="fa-solid fa-code"></i> Website Creator & Maintainer
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+                Created and maintained by Duah Raymond
+              </h2>
+              <p class="text-sm text-slate-300 mt-1.5 max-w-2xl leading-relaxed" id="creator-bio-display">
+                Web Designer & Digital Solutions Developer based in Kumasi, Ghana. Dedicated to helping local businesses like Mega Height Enterprise build a strong, accessible online presence for customers across Ghana.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 shrink-0 w-full md:w-auto">
+            <button onclick="openCreatorModal()" class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl transition">
+              <i class="fa-solid fa-user-pen text-accent-400"></i>
+              <span>About & Edit Bio</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 pb-8 border-b border-slate-800/80">
+        <div>
+          <div class="flex items-center gap-2.5 text-white font-extrabold text-lg">
+            <i class="fa-solid fa-print text-accent-400"></i>
+            <span>Mega Height Enterprise</span>
+          </div>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Home of quality print and stationery. Serving students, schools, and businesses at Atimatim Junction Bus Stop, Kumasi for over 10 years.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Quick Links</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+            <li><a href="#services" class="hover:text-white transition">Stationery & Printing Services</a></li>
+            <li><a href="#gallery" class="hover:text-white transition">Shop & Workshop Gallery</a></li>
+            <li><a href="#hours-location" class="hover:text-white transition">Hours & Directions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Contact & Location</h3>
+          <ul class="space-y-2 text-sm">
+            <li><i class="fa-solid fa-location-dot text-accent-400 mr-2"></i>Atimatim Junction Bus Stop, Kumasi</li>
+            <li><a href="tel:0246198904" class="hover:text-white transition"><i class="fa-solid fa-phone text-accent-400 mr-2"></i>024 619 8904</a></li>
+            <li><i class="fa-solid fa-star text-accent-400 mr-2"></i>4.3 / 5 Rating (14 Reviews)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <p>© <span id="current-year"></span> Mega Height Enterprise. All rights reserved.</p>
+        <p class="text-slate-300 font-medium">
+          Created and maintained by <strong class="text-accent-400">Duah Raymond</strong>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL FOR GALLERY PHOTOS -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <span id="lightbox-tag" class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg">Shop Showcase</span>
+        <button onclick="closeLightbox()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="lightbox-visual" class="p-6 bg-slate-900 flex items-center justify-center"></div>
+      <div class="p-6">
+        <h3 id="lightbox-title" class="text-lg font-extrabold text-slate-900"></h3>
+        <p id="lightbox-desc" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+        <div class="mt-5 flex items-center justify-between">
+          <button onclick="prevLightbox()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Previous
+          </button>
+          <span id="lightbox-counter" class="text-xs font-semibold text-slate-500">1 / 5</span>
+          <button onclick="nextLightbox()" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">
+            Next <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATOR BIO MODAL (DUAH RAYMOND) -->
+  <div id="creator-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-900 text-accent-400 font-extrabold flex items-center justify-center">DR</div>
+          <div>
+            <h3 class="font-extrabold text-slate-900">Duah Raymond</h3>
+            <p class="text-xs text-slate-500">Creator & Site Maintainer</p>
+          </div>
+        </div>
+        <button onclick="closeCreatorModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-sm text-slate-600">
+        <p>
+          This official business showcase for <strong>Mega Height Enterprise</strong> (Atimatim Junction Bus Stop, Kumasi) is created and maintained by <strong>Duah Raymond</strong>.
+        </p>
+        <div>
+          <label for="custom-bio-input" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+            Customize Creator "About" Description
+          </label>
+          <textarea id="custom-bio-input" rows="3" class="w-full p-3 rounded-xl border border-slate-300 text-sm text-slate-800 focus:ring-2 focus:ring-brand-600 outline-none"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button onclick="closeCreatorModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+          Cancel
+        </button>
+        <button onclick="saveCreatorBio()" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">
+          Save Bio Update
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT INTERACTIVITY -->
+  <script>
+    // Set current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Toast notification helper (no alert())
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-slate-900 text-white border-brand-500' : 'bg-amber-600 text-white border-amber-300';
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border-l-4 text-xs sm:text-sm font-semibold transition transform translate-y-0 ${bgClass}`;
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-accent-400"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Copy Phone Number using execCommand fallback for iFrame safety
+    function copyPhoneNumber() {
+      const phoneText = '024 619 8904';
+      const tempInput = document.createElement('input');
+      tempInput.value = phoneText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied phone number: 024 619 8904');
+      } catch (err) {
+        showToast('Phone: 024 619 8904');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Filter Services Tabs
+    function filterServices(category) {
+      const cards = document.querySelectorAll('.service-card');
+      const tabs = document.querySelectorAll('.service-tab');
+
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-brand-700', 'text-white', 'shadow-sm');
+        tab.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+      });
+
+      const activeTab = document.getElementById(`tab-${category}`);
+      if (activeTab) {
+        activeTab.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        activeTab.classList.add('bg-brand-700', 'text-white', 'shadow-sm');
+      }
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
         }
-    </script>
+      });
+    }
+
+    // Preselect Service in Quote Form & Smooth Scroll
+    function preselectInquiry(serviceValue) {
+      const select = document.getElementById('service-type');
+      if (select) {
+        select.value = serviceValue;
+      }
+      document.getElementById('quote-form').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('order-details').focus(), 400);
+    }
+
+    // Build Inquiry Summary
+    function buildInquiryMessage() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const service = document.getElementById('service-type').value;
+      const details = document.getElementById('order-details').value.trim();
+
+      return `Hello Mega Height Enterprise (Atimatim Junction, Kumasi),\n\nName: ${name || 'Customer'}\nPhone: ${phone || 'Not provided'}\nCategory: ${service}\nDetails: ${details || 'General inquiry'}\n\nSent via Mega Height Enterprise Website.`;
+    }
+
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      const msg = buildInquiryMessage();
+      const previewBox = document.getElementById('inquiry-preview-box');
+      const summaryEl = document.getElementById('inquiry-summary-text');
+      summaryEl.textContent = msg;
+      previewBox.classList.remove('hidden');
+      showToast('Inquiry summary generated! You can copy or send via WhatsApp.');
+    }
+
+    function copyInquiryText() {
+      const text = document.getElementById('inquiry-summary-text').textContent;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Order summary copied to clipboard!');
+      } catch (e) {
+        showToast('Ready to share with 024 619 8904');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function sendViaWhatsApp() {
+      const details = document.getElementById('order-details').value.trim();
+      if (!details) {
+        showToast('Please enter your items or printing details first.', 'warn');
+        document.getElementById('order-details').focus();
+        return;
+      }
+      const msg = encodeURIComponent(buildInquiryMessage());
+      // Ghana country code +233 for 024 619 8904 -> 233246198904
+      window.open(`https://wa.me/233246198904?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Gallery Lightbox Data (Matching the 5 uploaded photos)
+    const galleryItems = [
+      {
+        tag: 'Embroidery Workshop',
+        title: 'Gabstar Multi-Head Computerized Embroidery',
+        desc: 'Our workshop runs multi-head Gabstar embroidery machines producing detailed crests, logos, and text on school uniforms, Lacoste shirts, and custom fabrics.',
+        color: 'from-amber-500 to-emerald-700',
+        icon: 'fa-shirt'
+      },
+      {
+        tag: 'Stationery Supplies',
+        title: 'Bulk Exercise Books & Atimatim Storefront',
+        desc: 'Retail and wholesale bundles of exercise books, notebooks, pens, pencils, crayons, and mathematical sets stocked for students and schools across Kumasi.',
+        color: 'from-brand-700 to-slate-900',
+        icon: 'fa-book-open'
+      },
+      {
+        tag: 'Large-Format Digital Printing',
+        title: 'Wide-Format Banner & Flex Printing Press',
+        desc: 'Equipped with CMYK wide-format digital plotters for vivid outdoor banners, church programs, shop signage, and custom sticker printing.',
+        color: 'from-rose-700 to-slate-900',
+        icon: 'fa-print'
+      },
+      {
+        tag: 'Publishing & Event Design',
+        title: 'Memorial, Funeral & Event Poster Design',
+        desc: 'Full-color graphic design and high-resolution printing for funeral posters, celebration-of-life brochures, and special event invitations.',
+        color: 'from-sky-600 to-indigo-900',
+        icon: 'fa-image'
+      },
+      {
+        tag: 'Production & Finishing',
+        title: 'Commercial Offset Press & Finishing Floor',
+        desc: 'Dedicated offset press cylinders, computerized stitching monitors, and collation stations delivering fast turnaround for high-volume jobs.',
+        color: 'from-slate-800 to-brand-900',
+        icon: 'fa-gears'
+      }
+    ];
+
+    let currentSlide = 0;
+
+    function renderLightbox() {
+      const item = galleryItems[currentSlide];
+      document.getElementById('lightbox-tag').textContent = item.tag;
+      document.getElementById('lightbox-title').textContent = item.title;
+      document.getElementById('lightbox-desc').textContent = item.desc;
+      document.getElementById('lightbox-counter').textContent = `${currentSlide + 1} / ${galleryItems.length}`;
+      document.getElementById('lightbox-visual').innerHTML = `
+        <div class="w-full h-48 rounded-xl bg-gradient-to-br ${item.color} flex flex-col items-center justify-center text-white p-6 text-center">
+          <i class="fa-solid ${item.icon} text-5xl text-accent-400 mb-3"></i>
+          <span class="text-sm font-bold tracking-wide uppercase">${item.tag}</span>
+          <span class="text-xs text-slate-200 mt-1">Mega Height Enterprise • Atimatim Junction, Kumasi</span>
+        </div>
+      `;
+    }
+
+    function openLightbox(index) {
+      currentSlide = index;
+      renderLightbox();
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    function nextLightbox() {
+      currentSlide = (currentSlide + 1) % galleryItems.length;
+      renderLightbox();
+    }
+
+    function prevLightbox() {
+      currentSlide = (currentSlide - 1 + galleryItems.length) % galleryItems.length;
+      renderLightbox();
+    }
+
+    // Creator Modal (Duah Raymond)
+    function openCreatorModal() {
+      const currentBio = document.getElementById('creator-bio-display').textContent.trim();
+      document.getElementById('custom-bio-input').value = currentBio;
+      document.getElementById('creator-modal').classList.remove('hidden');
+    }
+
+    function closeCreatorModal() {
+      document.getElementById('creator-modal').classList.add('hidden');
+    }
+
+    function saveCreatorBio() {
+      const updated = document.getElementById('custom-bio-input').value.trim();
+      if (updated) {
+        document.getElementById('creator-bio-display').textContent = updated;
+        showToast('Updated Duah Raymond creator profile!');
+      }
+      closeCreatorModal();
+    }
+
+    // Live Kumasi (GMT) Open/Closed Status Check
+    function updateKumasiOpenStatus() {
+      const now = new Date();
+      // Ghana is UTC/GMT+0
+      const utcDay = now.getUTCDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+      const utcMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
+
+      const liveBadge = document.getElementById('live-status-badge');
+      const cardPill = document.getElementById('card-status-pill');
+
+      let isOpen = false;
+      let statusLabel = 'Closed Now';
+
+      if (utcDay >= 1 && utcDay <= 5) {
+        // Mon-Fri: 7:00 AM (420) - 6:00 PM (1080)
+        if (utcMinutes >= 420 && utcMinutes < 1080) {
+          isOpen = true;
+          statusLabel = 'Open • Closes 6:00 PM';
+        } else if (utcMinutes < 420) {
+          statusLabel = 'Opens 7:00 AM';
+        }
+      } else if (utcDay === 6) {
+        // Sat: 9:00 AM (540) - 5:30 PM (1050)
+        if (utcMinutes >= 540 && utcMinutes < 1050) {
+          isOpen = true;
+          statusLabel = 'Open • Closes 5:30 PM';
+        } else if (utcMinutes < 540) {
+          statusLabel = 'Opens 9:00 AM';
+        }
+      } else {
+        statusLabel = 'Closed (Sunday)';
+      }
+
+      if (isOpen) {
+        liveBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>${statusLabel}</span>`;
+        cardPill.textContent = statusLabel;
+      } else {
+        liveBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-500/30';
+        liveBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>${statusLabel}</span>`;
+        cardPill.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+        cardPill.textContent = statusLabel;
+      }
+    }
+
+    updateKumasiOpenStatus();
+  </script>
 </body>
 </html>
